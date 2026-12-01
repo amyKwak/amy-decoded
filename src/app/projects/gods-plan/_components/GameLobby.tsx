@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { GAMES, GROUP_SIZES, SEASONS, filterGames, playerLabel } from "@/lib/gods-plan/catalog";
-import { focusRing, serif } from "./ui";
+import { focusRing } from "./ui";
 
 // The lobby only lists games you can play right now.
 const READY = GAMES.filter((g) => g.href);
@@ -112,7 +112,7 @@ export function GameLobby() {
             <li key={game.slug} className="flex">
               <a
                 href={game.href}
-                className={`border-gp-line group flex flex-1 flex-col overflow-hidden bg-gp-key rounded-3xl border transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(43,30,102,0.4)] ${focusRing}`}
+                className={`border-gp-line group flex flex-1 flex-col overflow-hidden bg-[#fbf9fe] rounded-3xl border transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(43,30,102,0.4)] ${focusRing}`}
               >
                 {game.image ? (
                   // eslint-disable-next-line @next/next/no-img-element -- static SVG art
@@ -121,8 +121,8 @@ export function GameLobby() {
                   <div aria-hidden="true" className="gp-sheen aspect-4/3 w-full" />
                 )}
                 <div className="flex flex-col gap-0.5 px-5 pt-4 pb-5">
-                  <h2 className={`${serif} text-[20px] leading-tight`}>{game.name}</h2>
-                  <p className={`${serif} text-gp-dusk text-[20px] leading-tight`}>
+                  <h2 className="text-[18px] leading-snug font-bold">{game.name}</h2>
+                  <p className="text-gp-dusk text-[18px] leading-snug font-normal">
                     {playerLabel(game.players)} {game.players.max === 1 ? "player" : "players"}
                   </p>
                 </div>
