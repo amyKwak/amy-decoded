@@ -45,14 +45,11 @@ export default async function UnlockPage({
               </svg>
           </div>
 
-          <div className="tablet:text-xs text-label tablet:mb-4 mb-3.5 font-mono text-[11px] tracking-[0.18em] uppercase">
-            {project ? `${project.name} · ` : ""}Password protected
-          </div>
           <h1 className="tablet:text-[44px] text-ink mb-3.5 font-serif text-[34px] leading-[1.1] font-normal tracking-[-0.01em]">
             Password required
           </h1>
           <p className="tablet:text-base text-muted tablet:mb-8 mb-7 max-w-105 text-[15px] leading-relaxed">
-            This project uses the Claude API, so access is limited. Enter the
+            {project ? project.name : "This project"} uses the Claude API, so access is limited. Enter the
             password to continue, or request access.
           </p>
 

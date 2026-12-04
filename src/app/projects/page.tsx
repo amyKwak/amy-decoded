@@ -79,9 +79,6 @@ export default function ProjectsPage() {
       <SiteHeader active="projects" />
 
       <section className="tablet:px-10 tablet:pt-14 mx-auto w-full max-w-280 px-6 pt-12 pb-2">
-        <div className="tablet:text-xs text-label tablet:mb-4.5 mb-4 font-mono text-[11px] tracking-[0.18em] uppercase">
-          Personal projects
-        </div>
         <h1 className="tablet:text-[48px] text-ink mb-3.5 max-w-170 font-serif text-[34px] leading-[1.1] font-normal tracking-[-0.01em]">
           Built for fun
         </h1>

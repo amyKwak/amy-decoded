@@ -13,14 +13,19 @@ export function GodsPlanMark({ className }: { className?: string }) {
   );
 }
 
-/** The mark beside a one-line serif wordmark, "Plan" in italics. */
-export function GodsPlanLogo() {
+/** The mark beside a one-line serif wordmark, "Plan" in italics. `sm` is for the nav bar. */
+export function GodsPlanLogo({ size = "md" }: { size?: "sm" | "md" }) {
+  const sm = size === "sm";
   return (
-    <div className="flex items-center gap-3">
-      <GodsPlanMark className="size-11 shrink-0 tablet:size-12" />
-      <span className={`${serif} text-[26px] leading-none tracking-[-0.02em] whitespace-nowrap tablet:text-[28px]`}>
+    <span className={`flex items-center ${sm ? "gap-2.5" : "gap-3"}`}>
+      <GodsPlanMark className={`shrink-0 ${sm ? "size-9" : "size-11 tablet:size-12"}`} />
+      <span
+        className={`${serif} leading-none tracking-[-0.02em] whitespace-nowrap ${
+          sm ? "text-[22px]" : "text-[26px] tablet:text-[28px]"
+        }`}
+      >
         God&apos;s <em>Plan</em>
       </span>
-    </div>
+    </span>
   );
 }

@@ -41,9 +41,6 @@ export default function AboutPage() {
       <SiteHeader active="about" />
 
       <section className="tablet:px-10 tablet:pt-16 mx-auto w-full max-w-280 px-6 pt-12 pb-2">
-        <div className="tablet:text-xs text-label tablet:mb-4.5 mb-4 font-mono text-[11px] tracking-[0.18em] uppercase">
-          About
-        </div>
         <h1 className="tablet:text-[52px] text-ink max-w-190 font-serif text-[34px] leading-[1.1] font-normal tracking-[-0.01em]">
           Thoughtful interfaces backed by solid engineering.
         </h1>
@@ -138,9 +135,6 @@ export default function AboutPage() {
             </span>
           </div>
           <div className="max-w-155 text-center">
-            <div className="text-label mb-4.5 font-mono text-xs tracking-[0.18em] uppercase">
-              Ikigai
-            </div>
             <h2 className="tablet:text-[32px] text-ink mb-5.5 font-serif text-[26px] leading-[1.15] font-normal tracking-[-0.01em]">
               Behind the logo.
             </h2>

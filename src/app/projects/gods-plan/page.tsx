@@ -3,7 +3,7 @@ import { GameLobby } from "./_components/GameLobby";
 import { GodsPlanLogo } from "./_components/GodsPlanLogo";
 
 export const metadata: Metadata = {
-  title: "God's Plan",
+  title: { absolute: "God's Plan" },
   description:
     "Games of wit, played with grace. Logic and strategy games inspired by reality game shows, built to play with friends.",
 };

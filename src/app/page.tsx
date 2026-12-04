@@ -12,9 +12,6 @@ export default function HomePage() {
 
         <section className="flex-1 min-h-0 flex flex-col items-center justify-end tablet:justify-center text-center pb-32 tablet:pb-0">
           <IkigaiMark className="w-18 h-18 tablet:w-24 tablet:h-24 mb-6 tablet:mb-7.5" />
-          <div className="font-mono text-[11px] tablet:text-[13px] tracking-[0.18em] uppercase text-label mb-3 tablet:mb-4.5">
-            Software Engineer · Seattle
-          </div>
           <h1 className="font-serif font-normal text-[42px] tablet:text-[60px] leading-[1.05] tracking-[-0.01em] text-ink mb-4 tablet:mb-5.5">
             Amy Kwak
           </h1>

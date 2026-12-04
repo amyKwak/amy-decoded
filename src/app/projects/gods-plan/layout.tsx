@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
+
+// God's Plan stands on its own: no portfolio name in titles or link previews.
+export const metadata: Metadata = {
+  title: { absolute: "God's Plan", template: "%s · God's Plan" },
+  openGraph: { siteName: "God's Plan", title: "God's Plan" },
+};
 
 // God's Plan type: Fraunces for titles, names and wins, DM Sans for everything
 // you read or tap.

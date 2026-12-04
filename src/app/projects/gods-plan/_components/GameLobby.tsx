@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GAMES, GROUP_SIZES, SEASONS, filterGames, playerLabel } from "@/lib/gods-plan/catalog";
 import { focusRing } from "./ui";
 
@@ -51,6 +51,12 @@ export function GameLobby() {
   const [query, setQuery] = useState("");
   const [season, setSeason] = useState("");
   const [size, setSize] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // A game page's Search link lands here with #search: put the cursor in the box.
+  useEffect(() => {
+    if (window.location.hash === "#search") searchRef.current?.focus();
+  }, []);
 
   const games = filterGames(READY, {
     query,
@@ -73,6 +79,8 @@ export function GameLobby() {
           <path d="m13.5 13.5 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
         <input
+          ref={searchRef}
+          id="search"
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
