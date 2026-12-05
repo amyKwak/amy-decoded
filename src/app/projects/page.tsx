@@ -83,8 +83,7 @@ export default function ProjectsPage() {
           Built for fun
         </h1>
         <p className="tablet:text-base tablet:leading-[1.6] text-muted max-w-140 text-[15px] leading-relaxed">
-          Little apps and experiments I&apos;ve made on my own time, for the joy
-          of building.
+          Little apps I&apos;ve made on my own time, for the joy of building.
         </p>
       </section>
 
