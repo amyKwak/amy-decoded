@@ -53,7 +53,7 @@ export default function AboutPage() {
         <Reveal delay={80}>
           <div className="tablet:gap-5 tablet:text-[17px] tablet:leading-[1.7] text-body flex max-w-170 flex-col gap-4 text-[15px] leading-relaxed">
             <p>
-              📍 I&apos;m a software engineer who cares about the details:
+              👩‍💻 I&apos;m a software engineer who cares about the details:
               frontend architecture, clean code, and interfaces that work the
               way people expect.
             </p>
