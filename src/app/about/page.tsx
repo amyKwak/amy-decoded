@@ -49,9 +49,9 @@ export default function AboutPage() {
       <section className="tablet:px-10 tablet:pt-6 mx-auto w-full max-w-280 px-6 pt-5 pb-2">
         <div className="tablet:gap-5 tablet:text-[17px] tablet:leading-[1.7] text-body flex max-w-170 flex-col gap-4 text-[15px] leading-relaxed">
           <p>
-            📍 I&apos;m a software engineer based in Seattle who cares about the
-            details: frontend architecture, clean code, and interfaces that work
-            the way people expect.
+            📍 I&apos;m a software engineer who cares about the details:
+            frontend architecture, clean code, and interfaces that work the way
+            people expect.
           </p>
           <p>
             🌱 I studied biology at UC San Diego and started out in UX design
