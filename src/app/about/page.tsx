@@ -105,6 +105,9 @@ export default function AboutPage() {
 
       <section className="tablet:mt-13 tablet:py-16 bg-surface-alt border-border mt-10 border-t py-12">
         <div className="tablet:px-10 tablet:gap-11 mx-auto flex w-full max-w-280 flex-col items-center gap-9 px-6">
+          <h2 className="tablet:text-[32px] text-ink text-center font-serif text-[26px] leading-[1.15] font-normal tracking-[-0.01em]">
+            Behind the logo.
+          </h2>
           <div className="tablet:w-116.5 tablet:h-69 relative mx-auto h-47.5 w-75">
             <div className="absolute inset-0 flex items-center justify-center">
               <IkigaiMark className="tablet:w-50 tablet:h-50 h-32.5 w-32.5" />
@@ -135,9 +138,6 @@ export default function AboutPage() {
             </span>
           </div>
           <div className="max-w-155 text-center">
-            <h2 className="tablet:text-[32px] text-ink mb-5.5 font-serif text-[26px] leading-[1.15] font-normal tracking-[-0.01em]">
-              Behind the logo.
-            </h2>
             <div className="tablet:text-[17px] tablet:leading-[1.7] text-body flex flex-col gap-4.5 text-left text-[15px] leading-relaxed">
               <p>
                 The logo comes from <em>ikigai</em>, a Japanese concept for a
