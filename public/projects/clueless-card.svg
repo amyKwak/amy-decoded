@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
-  <rect width="800" height="380" fill="#f5f2ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -48 800 476" font-family="ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <rect y="-48" width="800" height="476" fill="#f5f2ff"/>
   <g transform="translate(96 84)">
     <rect x="0" y="0" width="236" height="132" rx="22" fill="#1fc58e" stroke="#1d1638" stroke-width="5" transform="rotate(-8 118 66)"/>
     <text x="118" y="78" text-anchor="middle" font-size="30" font-weight="800" fill="#1d1638" transform="rotate(-8 118 66)">Got it!</text>
