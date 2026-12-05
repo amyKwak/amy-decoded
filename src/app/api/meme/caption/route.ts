@@ -12,6 +12,12 @@ import {
 } from "@/lib/meme/captions";
 import { clientIp, createRateLimiter } from "@/lib/moody/rate-limit";
 
+// Give the function room past Vercel's 10s default, and give up on Claude a
+// little before that, so a slow or failing call reaches the catch below and
+// gets logged instead of the platform killing the function silently.
+export const maxDuration = 60;
+const CLAUDE_TIMEOUT_MS = 45_000;
+
 const HOUR = 60 * 60 * 1000;
 const limiter = createRateLimiter({ limit: 60, windowMs: HOUR });
 
@@ -48,7 +54,9 @@ export async function POST(request: Request) {
   }
 
   try {
-    const client = new Anthropic();
+    // One retry at most: the SDK's default retries (with backoff) can quietly
+    // eat the whole time limit and hide the real error.
+    const client = new Anthropic({ timeout: CLAUDE_TIMEOUT_MS, maxRetries: 1 });
     const response = await client.beta.messages.create({
       model: MEME_MODEL,
       max_tokens: 4096,
@@ -100,6 +108,18 @@ export async function POST(request: Request) {
     }
     return Response.json({ captions });
   } catch (error) {
+    // Log every failure with its status and request id, so the real cause
+    // shows up in the Vercel logs.
+    console.error("meme caption failed", {
+      name: error instanceof Error ? error.name : typeof error,
+      message: error instanceof Error ? error.message : String(error),
+      status: error instanceof Anthropic.APIError ? error.status : undefined,
+      requestId:
+        error instanceof Anthropic.APIError ? error.requestID : undefined,
+    });
+    if (error instanceof Anthropic.APIConnectionTimeoutError) {
+      return fail("That took too long. Try again!", 504);
+    }
     if (error instanceof Anthropic.RateLimitError) {
       return fail("The meme machine is busy. Try again in a moment.", 429);
     }
@@ -109,7 +129,6 @@ export async function POST(request: Request) {
     if (error instanceof Anthropic.BadRequestError) {
       return fail("Couldn't read that photo. Try a different one.", 400);
     }
-    console.error("meme caption failed", error);
     return fail("Couldn't write captions just now. Try again.", 502);
   }
 }

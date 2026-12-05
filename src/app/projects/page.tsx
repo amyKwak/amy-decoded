@@ -10,6 +10,7 @@ const PROJECTS: Project[] = [
       "Snap or upload a photo and Claude looks at it, then writes meme captions to match. Pick one, tweak it, and share. Built to learn Claude's vision.",
     url: "/projects/meme",
     image: "/projects/meme-card.svg",
+    outlined: true,
     alt: "Meme This! wordmark beside a photo frame with bold white meme text on top and bottom",
   },
   {
@@ -26,6 +27,7 @@ const PROJECTS: Project[] = [
       "A party game for one phone. Pick any topic and Claude builds a deck, then hold the phone to your forehead while friends give clues. Tilt down to score, tilt up to pass.",
     url: "/projects/clueless",
     image: "/projects/clueless-card.svg",
+    mobileImage: "/projects/clueless-card-mobile.svg",
     alt: "Clueless wordmark beside a purple speech bubble logo and two tilted word cards",
   },
   {

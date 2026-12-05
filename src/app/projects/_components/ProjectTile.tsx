@@ -7,7 +7,11 @@ export type Project = {
   description: string;
   url: string;
   image: string;
+  /** Optional art for phones, when the desktop art crowds a narrow tile. */
+  mobileImage?: string;
   alt: string;
+  /** A slightly stronger outline, for art whose background is close to the page's. */
+  outlined?: boolean;
   /** Optional short muted loop (6–12s, under ~2 MB, e.g. /projects/meme.mp4). */
   video?: string;
 };
@@ -57,13 +61,21 @@ export function ProjectTile({ project }: { project: Project }) {
       onMouseLeave={project.video ? pause : undefined}
       className="group ease-calm block transition-transform duration-300 active:scale-[0.99] motion-reduce:transition-none"
     >
-      <div className="border-border-soft bg-surface tablet:rounded-[20px] relative aspect-[640/380] overflow-hidden rounded-2xl border">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={project.image}
-          alt={project.alt}
-          className="ease-calm h-full w-full object-cover transition-transform duration-1100 group-hover:scale-[1.045] motion-reduce:transition-none"
-        />
+      <div
+        className={`bg-surface tablet:rounded-[20px] relative aspect-[640/380] overflow-hidden rounded-2xl border ${
+          project.outlined ? "border-border-btn" : "border-border-soft"
+        }`}
+      >
+        <picture className="contents">
+          {project.mobileImage && (
+            <source media="(max-width: 767px)" srcSet={project.mobileImage} />
+          )}
+          <img
+            src={project.image}
+            alt={project.alt}
+            className="ease-calm h-full w-full object-cover transition-transform duration-1100 group-hover:scale-[1.045] motion-reduce:transition-none"
+          />
+        </picture>
         {project.video && (
           <video
             ref={videoRef}
