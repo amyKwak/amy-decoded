@@ -53,7 +53,7 @@ const PROJECTS: Project[] = [
     alt: "Second Thought wordmark beside two overlapping speech bubbles, one with a check mark",
   },
   {
-    name: "Thyme",
+    name: "thyme",
     description:
       "A recipe keeper for fuss-free cooking. Import recipes from a link, pasted text, or a photo, then cook them one step at a time.",
     url: "https://thyme-beta.vercel.app/thyme",

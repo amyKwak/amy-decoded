@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
   <rect width="800" height="380" fill="#fff7ea"/>
+  <g transform="translate(396 192) scale(0.88) translate(-400 -192)">
   <g transform="translate(118 72)">
     <rect x="0" y="0" width="150" height="236" rx="22" fill="#ff5a36" transform="rotate(-7 75 118)"/>
     <text x="75" y="140" text-anchor="middle" font-size="76" font-weight="800" fill="#fff" transform="rotate(-7 75 118)">67</text>
@@ -13,4 +14,5 @@
   <circle cx="676" cy="137" r="18" fill="#ffd23f"/>
   <text x="676" y="146" text-anchor="middle" font-size="26" font-weight="800" fill="#1a1712">?</text>
   <text x="444" y="240" font-size="22" font-weight="500" fill="#6b6356">What's on your forehead?</text>
+  </g>
 </svg>
