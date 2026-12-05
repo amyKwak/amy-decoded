@@ -251,13 +251,6 @@ export function SiteHeader({ active }: { active?: "about" | "projects" }) {
                   }
                   className="flex items-baseline gap-4 border-b border-white/12 py-3"
                 >
-                  <span
-                    aria-hidden
-                    className="site-menu-fade text-faint font-mono text-xs"
-                    style={{ "--d": `${200 + row * 90}ms` } as CSSProperties}
-                  >
-                    0{row + 1}
-                  </span>
                   <span className="sr-only">{link.label}</span>
                   <span
                     aria-hidden
