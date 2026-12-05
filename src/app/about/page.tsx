@@ -70,9 +70,9 @@ export default function AboutPage() {
               <strong className="text-ink font-semibold">
                 Outside of work:
               </strong>{" "}
-              golf, cooking, dancing, and video games: Marvel Rivals (top 2%
-              rank), League of Legends, Valorant, CS:GO, TFT, Overwatch, Mario
-              Kart, and Smash.
+              golf, cooking, dancing, playing with my dog Bumper, and video
+              games: Marvel Rivals (top 2% rank), League of Legends, Valorant,
+              CS:GO, TFT, Overwatch, Mario Kart, and Smash.
             </p>
           </div>
         </Reveal>

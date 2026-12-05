@@ -29,17 +29,15 @@ export const metadata: Metadata = {
     template: "%s | Amy Kwak",
   },
   description:
-    "Software Engineer based in Seattle, WA. Specializing in React, Next.js, and TypeScript. Building fast, accessible, and scalable web experiences.",
+    "Software Engineer specializing in React, Next.js, and TypeScript. Building fast, accessible, and scalable web experiences.",
   keywords: [
     "software engineer",
     "React developer",
     "Next.js developer",
     "TypeScript",
-    "Seattle engineer",
     "software engineer portfolio",
     "web developer",
     "full stack engineer",
-    "web developer Seattle",
   ],
   authors: [{ name: "Amy Kwak" }],
   creator: "Amy Kwak",
@@ -50,7 +48,7 @@ export const metadata: Metadata = {
     siteName: "Amy Kwak",
     title: "Amy Kwak — Software Engineer",
     description:
-      "Software Engineer based in Seattle, WA. Specializing in React, Next.js, and TypeScript.",
+      "Software Engineer specializing in React, Next.js, and TypeScript.",
   },
   robots: {
     index: true,
@@ -68,7 +66,7 @@ export default function RootLayout({
       lang="en"
       className={`${newsreader.variable} ${figtree.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-(family-name:--font-figtree)">
+      <body className="flex min-h-full flex-col font-(family-name:--font-figtree)">
         {children}
         <Analytics />
       </body>
