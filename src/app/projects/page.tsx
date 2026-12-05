@@ -1,6 +1,9 @@
+import { Reveal } from "../../components/Reveal";
 import { SiteHeader } from "../../components/SiteHeader";
+import { ProjectTile, type Project } from "./_components/ProjectTile";
 
-const PROJECTS = [
+// Add `video: "/projects/<name>.mp4"` to a project to give its tile a hover preview.
+const PROJECTS: Project[] = [
   {
     name: "Meme This!",
     description:
@@ -67,87 +70,42 @@ const PROJECTS = [
   },
 ];
 
-// Projects hosted on this site open in the same tab.
-const linkProps = (url: string) =>
-  url.startsWith("http")
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
-
 export default function ProjectsPage() {
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader active="projects" />
 
-      <section className="tablet:px-10 tablet:pt-14 mx-auto w-full max-w-280 px-6 pt-12 pb-2">
-        <h1 className="tablet:text-[48px] text-ink mb-3.5 max-w-170 font-serif text-[34px] leading-[1.1] font-normal tracking-[-0.01em]">
-          Built for fun
-        </h1>
-        <p className="tablet:text-base tablet:leading-[1.6] text-muted max-w-140 text-[15px] leading-relaxed">
-          Projects I&apos;ve made on my own time, for the joy of building.
-        </p>
+      <section className="tablet:px-10 tablet:pt-20 mx-auto w-full max-w-280 px-6 pt-12 pb-2">
+        <Reveal>
+          <h1 className="tablet:text-[56px] text-ink mb-3.5 max-w-170 font-serif text-[36px] leading-[1.05] font-normal tracking-[-0.015em]">
+            Built for fun
+          </h1>
+        </Reveal>
+        <Reveal delay={80}>
+          <p className="tablet:text-[17px] tablet:leading-[1.6] text-muted max-w-140 text-[15px] leading-relaxed">
+            Projects I&apos;ve made on my own time, for the joy of building.
+          </p>
+        </Reveal>
       </section>
 
-      <section className="tablet:px-10 tablet:pt-10 mx-auto w-full max-w-280 flex-1 px-6 pt-8 pb-2">
-        <div className="tablet:grid-cols-2 tablet:gap-5.5 grid grid-cols-1 gap-4.5">
-          {PROJECTS.map((project) => (
-            <div
-              key={project.name}
-              className="bg-surface border-border-soft tablet:has-[a:active]:scale-100 relative flex flex-col overflow-hidden rounded-[14px] border transition-transform has-[a:active]:scale-[0.99] motion-reduce:transition-none"
-            >
-              <a
-                href={project.url}
-                {...linkProps(project.url)}
-                className="tablet:h-47.5 border-border-soft block h-37.5 border-b"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  className="h-full w-full object-cover"
-                />
-              </a>
-              <div className="tablet:p-6 flex flex-col items-start p-4.5">
-                <h3 className="tablet:text-[23px] text-ink tablet:mb-2.5 mb-2 font-serif text-xl font-medium">
-                  {project.name}
-                </h3>
-                <p className="tablet:text-sm text-muted tablet:mb-4 mb-3.5 text-[13.5px] leading-relaxed">
-                  {project.description}
-                </p>
-                <a
-                  href={project.url}
-                  {...linkProps(project.url)}
-                  // On phones the link stretches over the whole card, so a
-                  // tap anywhere opens the project.
-                  className="tablet:text-sm text-ink border-border-btn tablet:after:hidden inline-flex items-center gap-1.75 border-b pb-[3px] text-[13.5px] font-semibold after:absolute after:inset-0 after:content-['']"
-                >
-                  Visit
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M7 17L17 7" />
-                    <path d="M8 7h9v9" />
-                  </svg>
-                </a>
-              </div>
-            </div>
+      <section className="tablet:px-10 tablet:pt-14 mx-auto w-full max-w-280 flex-1 px-6 pt-9 pb-2">
+        <div className="tablet:grid-cols-2 tablet:gap-x-10 tablet:gap-y-16 grid grid-cols-1 gap-y-11">
+          {PROJECTS.map((project, i) => (
+            <Reveal key={project.name} delay={(i % 2) * 80}>
+              <ProjectTile project={project} />
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <footer className="tablet:mt-13 border-border mt-10 border-t">
+      <footer className="tablet:mt-24 border-border mt-16 border-t">
         <div className="tablet:px-10 tablet:py-11 mx-auto flex w-full max-w-280 items-center justify-between px-6 py-8">
           <span className="tablet:text-[12.5px] text-faint font-mono text-[11px]">
             © 2026 Amy Kwak
           </span>
           <div className="tablet:gap-6 tablet:text-[12.5px] text-faint flex gap-4 font-mono text-[11px]">
             <a
+              className="link-draw"
               href="https://github.com/amyKwak"
               target="_blank"
               rel="noopener noreferrer"
@@ -155,13 +113,16 @@ export default function ProjectsPage() {
               GitHub
             </a>
             <a
+              className="link-draw"
               href="https://www.linkedin.com/in/amykwak/"
               target="_blank"
               rel="noopener noreferrer"
             >
               LinkedIn
             </a>
-            <a href="mailto:amykwak26@gmail.com">Email</a>
+            <a className="link-draw" href="mailto:amykwak26@gmail.com">
+              Email
+            </a>
           </div>
         </div>
       </footer>

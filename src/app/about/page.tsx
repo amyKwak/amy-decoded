@@ -1,4 +1,5 @@
 import { IkigaiMark } from "../../components/IkigaiMark";
+import { Reveal } from "../../components/Reveal";
 import { SiteHeader } from "../../components/SiteHeader";
 
 const EXPERIENCE = [
@@ -41,34 +42,40 @@ export default function AboutPage() {
       <SiteHeader active="about" />
 
       <section className="tablet:px-10 tablet:pt-16 mx-auto w-full max-w-280 px-6 pt-12 pb-2">
-        <h1 className="tablet:text-[52px] text-ink max-w-190 font-serif text-[34px] leading-[1.1] font-normal tracking-[-0.01em]">
-          Thoughtful interfaces backed by solid engineering.
-        </h1>
+        <Reveal>
+          <h1 className="tablet:text-[52px] text-ink max-w-190 font-serif text-[34px] leading-[1.1] font-normal tracking-[-0.01em]">
+            Thoughtful interfaces backed by solid engineering.
+          </h1>
+        </Reveal>
       </section>
 
       <section className="tablet:px-10 tablet:pt-6 mx-auto w-full max-w-280 px-6 pt-5 pb-2">
-        <div className="tablet:gap-5 tablet:text-[17px] tablet:leading-[1.7] text-body flex max-w-170 flex-col gap-4 text-[15px] leading-relaxed">
-          <p>
-            📍 I&apos;m a software engineer who cares about the details:
-            frontend architecture, clean code, and interfaces that work the way
-            people expect.
-          </p>
-          <p>
-            🌱 I studied biology at UC San Diego and started out in UX design
-            before moving into engineering through Hack Reactor, where I later
-            came back as a teaching assistant. After that, I spent a little over
-            two years at KiwiCo building subscription products end to end, from
-            technical design through production, working closely with product
-            and design teams.
-          </p>
-          <p>
-            🎮{" "}
-            <strong className="text-ink font-semibold">Outside of work:</strong>{" "}
-            golf, cooking, dancing, and video games: Marvel Rivals (top 2%
-            rank), League of Legends, Valorant, CS:GO, TFT, Overwatch, Mario
-            Kart, and Smash.
-          </p>
-        </div>
+        <Reveal delay={80}>
+          <div className="tablet:gap-5 tablet:text-[17px] tablet:leading-[1.7] text-body flex max-w-170 flex-col gap-4 text-[15px] leading-relaxed">
+            <p>
+              📍 I&apos;m a software engineer who cares about the details:
+              frontend architecture, clean code, and interfaces that work the
+              way people expect.
+            </p>
+            <p>
+              🌱 I studied biology at UC San Diego and started out in UX design
+              before moving into engineering through Hack Reactor, where I later
+              came back as a teaching assistant. After that, I spent a little
+              over two years at KiwiCo building subscription products end to
+              end, from technical design through production, working closely
+              with product and design teams.
+            </p>
+            <p>
+              🎮{" "}
+              <strong className="text-ink font-semibold">
+                Outside of work:
+              </strong>{" "}
+              golf, cooking, dancing, and video games: Marvel Rivals (top 2%
+              rank), League of Legends, Valorant, CS:GO, TFT, Overwatch, Mario
+              Kart, and Smash.
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       <section className="tablet:px-10 tablet:pt-13 mx-auto w-full max-w-280 px-6 pt-10 pb-2">
@@ -77,28 +84,27 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-col">
           {EXPERIENCE.map((role) => (
-            <div
-              key={role.company}
-              className="tablet:flex-row tablet:gap-6 border-border-soft flex flex-col gap-1.5 border-t py-5"
-            >
-              <div className="tablet:w-37.5 text-faint w-full shrink-0 font-mono text-[13px]">
-                {role.range}
-              </div>
-              <div className="flex-1">
-                <div className="tablet:text-xl text-ink font-serif text-lg">
-                  {role.title} ·{" "}
-                  <span className="text-faint">{role.company}</span>
+            <Reveal key={role.company}>
+              <div className="tablet:flex-row tablet:gap-6 border-border-soft flex flex-col gap-1.5 border-t py-5">
+                <div className="tablet:w-37.5 text-faint w-full shrink-0 font-mono text-[13px]">
+                  {role.range}
                 </div>
-                <ul className="text-subtle mt-2 space-y-2 text-sm leading-relaxed">
-                  {role.highlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-2.5">
-                      <span className="text-faint mt-px">—</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex-1">
+                  <div className="tablet:text-xl text-ink font-serif text-lg">
+                    {role.title} ·{" "}
+                    <span className="text-faint">{role.company}</span>
+                  </div>
+                  <ul className="text-subtle mt-2 space-y-2 text-sm leading-relaxed">
+                    {role.highlights.map((highlight) => (
+                      <li key={highlight} className="flex gap-2.5">
+                        <span className="text-faint mt-px">—</span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -108,35 +114,37 @@ export default function AboutPage() {
           <h2 className="tablet:text-[32px] text-ink text-center font-serif text-[26px] leading-[1.15] font-normal tracking-[-0.01em]">
             Behind the logo.
           </h2>
-          <div className="tablet:w-116.5 tablet:h-69 relative mx-auto h-47.5 w-75">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <IkigaiMark className="tablet:w-50 tablet:h-50 h-32.5 w-32.5" />
+          <Reveal>
+            <div className="tablet:w-116.5 tablet:h-69 relative mx-auto h-47.5 w-75">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <IkigaiMark className="tablet:w-50 tablet:h-50 h-32.5 w-32.5" />
+              </div>
+              <span
+                className="tablet:text-[11.5px] absolute top-0.5 left-1/2 -translate-x-1/2 font-mono text-[9px] font-medium tracking-[0.08em] whitespace-nowrap uppercase"
+                style={{ color: "#A98420" }}
+              >
+                What you love
+              </span>
+              <span
+                className="tablet:w-29.5 tablet:text-[11.5px] absolute top-1/2 right-0 w-21.25 -translate-y-1/2 text-left font-mono text-[9px] leading-[1.4] font-medium tracking-[0.08em] uppercase"
+                style={{ color: "#BE5C8C" }}
+              >
+                What you&apos;re good at
+              </span>
+              <span
+                className="tablet:text-[11.5px] absolute bottom-0.5 left-1/2 -translate-x-1/2 font-mono text-[9px] font-medium tracking-[0.08em] whitespace-nowrap uppercase"
+                style={{ color: "#4B82AB" }}
+              >
+                What the world needs
+              </span>
+              <span
+                className="tablet:w-29.5 tablet:text-[11.5px] absolute top-1/2 left-0 w-21.25 -translate-y-1/2 text-right font-mono text-[9px] leading-[1.4] font-medium tracking-[0.08em] uppercase"
+                style={{ color: "#4C9A6A" }}
+              >
+                What you&apos;re paid for
+              </span>
             </div>
-            <span
-              className="tablet:text-[11.5px] absolute top-0.5 left-1/2 -translate-x-1/2 font-mono text-[9px] font-medium tracking-[0.08em] whitespace-nowrap uppercase"
-              style={{ color: "#A98420" }}
-            >
-              What you love
-            </span>
-            <span
-              className="tablet:w-29.5 tablet:text-[11.5px] absolute top-1/2 right-0 w-21.25 -translate-y-1/2 text-left font-mono text-[9px] leading-[1.4] font-medium tracking-[0.08em] uppercase"
-              style={{ color: "#BE5C8C" }}
-            >
-              What you&apos;re good at
-            </span>
-            <span
-              className="tablet:text-[11.5px] absolute bottom-0.5 left-1/2 -translate-x-1/2 font-mono text-[9px] font-medium tracking-[0.08em] whitespace-nowrap uppercase"
-              style={{ color: "#4B82AB" }}
-            >
-              What the world needs
-            </span>
-            <span
-              className="tablet:w-29.5 tablet:text-[11.5px] absolute top-1/2 left-0 w-21.25 -translate-y-1/2 text-right font-mono text-[9px] leading-[1.4] font-medium tracking-[0.08em] uppercase"
-              style={{ color: "#4C9A6A" }}
-            >
-              What you&apos;re paid for
-            </span>
-          </div>
+          </Reveal>
           <div className="max-w-155 text-center">
             <div className="tablet:text-[17px] tablet:leading-[1.7] text-body flex flex-col gap-4.5 text-left text-[15px] leading-relaxed">
               <p>
@@ -163,6 +171,7 @@ export default function AboutPage() {
           </span>
           <div className="tablet:gap-6 tablet:text-[12.5px] text-faint flex gap-4 font-mono text-[11px]">
             <a
+              className="link-draw"
               href="https://github.com/amyKwak"
               target="_blank"
               rel="noopener noreferrer"
@@ -170,13 +179,16 @@ export default function AboutPage() {
               GitHub
             </a>
             <a
+              className="link-draw"
               href="https://www.linkedin.com/in/amykwak/"
               target="_blank"
               rel="noopener noreferrer"
             >
               LinkedIn
             </a>
-            <a href="mailto:amykwak26@gmail.com">Email</a>
+            <a className="link-draw" href="mailto:amykwak26@gmail.com">
+              Email
+            </a>
           </div>
         </div>
       </footer>

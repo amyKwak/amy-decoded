@@ -22,6 +22,9 @@
 
   --breakpoint-tablet: 768px;
 
+  /* Site motion: one easing everywhere, a fast start and a long soft landing. */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Moody (/projects/moody): calm cream ground, soft mood colors, teal accent */
   --color-moody-ink: #2f3b39;
   --color-moody-muted: #5d6a67;
@@ -140,6 +143,54 @@ a {
 @media (hover: hover) and (pointer: fine) {
   a:hover {
     -webkit-text-stroke: 0.3px currentColor;
+  }
+}
+
+/* Scroll reveal (components/Reveal.tsx): content rises and fades in once. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-calm),
+    transform 0.9s var(--ease-calm);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Underline that draws in from the left and retracts to the right. */
+.link-draw {
+  position: relative;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-calm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-draw:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 
