@@ -194,6 +194,88 @@ a {
   }
 }
 
+/* Phone menu (SiteHeader): unfolds out of the nav pill, folds back into it.
+   Opening is slower with a soft landing; closing is quicker and accelerates
+   away. Only clip-path, transform and opacity animate, so it stays smooth. */
+.site-menu[data-state="open"] {
+  animation: site-menu-unfold 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.site-menu[data-state="closed"] {
+  animation: site-menu-fold 0.4s cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+.site-menu-content {
+  transition: opacity 0.18s ease-in;
+}
+
+.site-menu[data-state="closed"] .site-menu-content {
+  opacity: 0;
+}
+
+.site-menu-letter {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.site-menu-letter > span {
+  display: inline-block;
+  animation: site-menu-letter-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.site-menu-fade {
+  animation: site-menu-fade-in 0.5s ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes site-menu-unfold {
+  from {
+    clip-path: var(--menu-from);
+  }
+  to {
+    clip-path: inset(0px round 0px);
+  }
+}
+
+@keyframes site-menu-fold {
+  from {
+    clip-path: inset(0px round 0px);
+  }
+  to {
+    clip-path: var(--menu-from);
+  }
+}
+
+@keyframes site-menu-letter-in {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes site-menu-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu[data-state],
+  .site-menu-letter > span,
+  .site-menu-fade {
+    animation: none;
+  }
+}
+
 @keyframes noggin-pop {
   from {
     transform: scale(0.6);
