@@ -12,7 +12,7 @@ const EXPERIENCE = [
       "Launched a new subscription acquisition flow end to end, from extending core platform APIs for product-specific purchases to the Next.js landing pages, growing subscription revenue 20%.",
       "Ran rapid A/B tests on the homepage and product pages with Optimizely and led marketing campaign launches during peak traffic, growing product sales 20%.",
       "Reworked site-wide search with new interactions and a dedicated results page, and added Mixpanel tracking that raised search-to-click conversion 15%.",
-      "Rewrote the baby subscription line frontend in React, doubling deluxe-plan adoption and lifting average order value 25%.",
+      "Rebuilt the baby subscription line with backend engineers, shipping new brand components, 18 subscription-box pages, and an age-tailored experience that doubled deluxe-plan adoption and lifted average order value 25%.",
       "Led a frontend architecture redesign across six core e-commerce pages, creating reusable components that brought multiple subscription lines together for 100K+ monthly active users.",
     ],
   },
